@@ -1,0 +1,22 @@
+t=0 P1 NEW -> READY
+t=0 P1 READY -> RUNNING
+t=2 P1 RUNNING -> WAITING
+t=4 P1 WAITING -> READY
+t=4 P2 NEW -> READY
+t=4 P1 READY -> RUNNING
+t=5 P1 RUNNING -> TERMINATED
+t=5 P2 READY -> RUNNING
+t=6 P2 RUNNING -> TERMINATED
+Gantt chart:
+| P1 0-2 | IDLE 2-4 | P1 4-5 | P2 5-6 |
+
+PID     Arrival  Completion  Turnaround  Waiting  Response
+P1            0           5           5        0         0
+P2            4           6           2        1         1
+
+Average turnaround: 3.50
+Average waiting:    0.50
+Average response:   0.50
+CPU utilization:    66.67%
+Throughput:         33.33 processes per 100 ticks
+Context switches:   1

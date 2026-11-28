@@ -1,0 +1,4 @@
+# P1 returns from I/O at t=4, the same tick P2 arrives: both enter READY in pid order
+# pid arrival priority bursts
+P1 0 1 2 2 1
+P2 4 1 1

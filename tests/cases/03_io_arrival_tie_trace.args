@@ -1,0 +1,1 @@
+sched -a fcfs --trace tests/io-arrival-tie.txt
