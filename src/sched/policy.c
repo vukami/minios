@@ -10,6 +10,14 @@ static int key_fifo(const pcb_t *p)
     return 0;
 }
 
+/* SJF and SRTF: length of the current CPU burst that is still left.
+ * For SJF (non-preemptive) a READY process always has an untouched burst,
+ * so this equals the length of its next CPU burst. */
+static int key_remaining(const pcb_t *p)
+{
+    return p->remaining;
+}
+
 int policy_lookup(const char *name, int quantum, int aging, policy_t *pol)
 {
     (void)quantum; /* used by RR, added later */
@@ -18,6 +26,11 @@ int policy_lookup(const char *name, int quantum, int aging, policy_t *pol)
     pol->name = name;
     if (strcmp(name, "fcfs") == 0) {
         pol->key = key_fifo;
+    } else if (strcmp(name, "sjf") == 0) {
+        pol->key = key_remaining;
+    } else if (strcmp(name, "srtf") == 0) {
+        pol->key = key_remaining;
+        pol->preemptive = 1;
     } else {
         return -1;
     }
