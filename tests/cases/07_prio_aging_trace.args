@@ -1,0 +1,1 @@
+sched -a prio --aging 2 --trace tests/prio-aging.txt

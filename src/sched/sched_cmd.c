@@ -25,6 +25,24 @@ static int option_value(int argc, char *argv[], int *i, const char *opt)
     return v;
 }
 
+static void run_compare(workload_t *w, int quantum, int switch_cost, int aging)
+{
+    static const char *algs[] = {"fcfs", "sjf", "srtf", "prio", "rr"};
+    printf("%-6s %10s %10s %10s %12s %11s %9s\n", "Algo", "Avg TAT", "Avg Wait", "Avg Resp",
+           "Util (%)", "Thru/100", "Switches");
+    for (int i = 0; i < 5; i++) {
+        policy_t pol;
+        policy_lookup(algs[i], quantum, aging, &pol);
+        sim_result_t r;
+        sim_run(w, &pol, switch_cost, NULL, &r);
+        summary_t s;
+        report_summary(w, &r, &s);
+        printf("%-6s %10.2f %10.2f %10.2f %12.2f %11.2f %9d\n", algs[i], s.avg_turnaround,
+               s.avg_waiting, s.avg_response, s.utilization, s.throughput, s.switches);
+        sim_result_free(&r);
+    }
+}
+
 int sched_main(int argc, char *argv[])
 {
     const char *alg = NULL, *file = NULL;
@@ -72,13 +90,16 @@ int sched_main(int argc, char *argv[])
 
     policy_t pol;
     if (alg && policy_lookup(alg, quantum, aging, &pol) != 0)
-        die("unknown or not yet implemented algorithm '%s'", alg);
+        die("unknown algorithm '%s' (use fcfs, sjf, srtf, prio or rr)", alg);
 
     workload_t w;
     workload_load(file, &w);
 
-    if (compare)
-        die("--compare is not implemented yet");
+    if (compare) {
+        run_compare(&w, quantum, switch_cost, aging);
+        workload_free(&w);
+        return 0;
+    }
 
     sim_result_t r;
     sim_run(&w, &pol, switch_cost, (trace && !csv) ? stdout : NULL, &r);

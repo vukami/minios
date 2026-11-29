@@ -1,0 +1,2 @@
+# invalid: an even number of bursts (must end with a CPU burst)
+P1 0 1 2 3

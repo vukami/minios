@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-/* FCFS: every READY process has the same key, so only the tie rule
+/* FCFS and RR: every READY process has the same key, so only the tie rule
  * (earlier into READY, then smaller pid) decides. That is exactly FIFO order. */
 static int key_fifo(const pcb_t *p)
 {
@@ -18,10 +18,14 @@ static int key_remaining(const pcb_t *p)
     return p->remaining;
 }
 
+/* Priority: lower number = higher priority. */
+static int key_priority(const pcb_t *p)
+{
+    return p->prio;
+}
+
 int policy_lookup(const char *name, int quantum, int aging, policy_t *pol)
 {
-    (void)quantum; /* used by RR, added later */
-    (void)aging;   /* used by priority, added later */
     memset(pol, 0, sizeof *pol);
     pol->name = name;
     if (strcmp(name, "fcfs") == 0) {
@@ -31,6 +35,13 @@ int policy_lookup(const char *name, int quantum, int aging, policy_t *pol)
     } else if (strcmp(name, "srtf") == 0) {
         pol->key = key_remaining;
         pol->preemptive = 1;
+    } else if (strcmp(name, "prio") == 0) {
+        pol->key = key_priority;
+        pol->preemptive = 1;
+        pol->aging = aging;
+    } else if (strcmp(name, "rr") == 0) {
+        pol->key = key_fifo;
+        pol->quantum = quantum;
     } else {
         return -1;
     }

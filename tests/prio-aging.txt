@@ -1,0 +1,5 @@
+# P2 has the worst priority; with --aging 2 it gains one level every 2 ticks in READY
+# pid arrival priority bursts
+P1 0 2 6
+P2 0 4 2
+P3 1 1 3
