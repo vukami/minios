@@ -16,5 +16,7 @@ check() {
 }
 check sync race -t 8 -n 100000
 check sync pc -p 3 -c 2 -b 4 -n 200 --seed 7
+check sync philo -n 5 -m 20 --strategy ordered --seed 3
+check sync philo -n 5 -m 20 --strategy waiter --seed 3
 [ "$fail" -eq 0 ] && echo "make tsan: no data races"
 exit $fail
