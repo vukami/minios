@@ -27,11 +27,8 @@ int sync_main(int argc, char *argv[])
         return sync_pc(argc - 1, argv + 1);
     if (strcmp(p, "philo") == 0)
         return sync_philo(argc - 1, argv + 1);
-    /* Not built yet in this milestone. */
-    if (strcmp(p, "barber") == 0) {
-        fprintf(stderr, "not implemented\n");
-        return 1;
-    }
+    if (strcmp(p, "barber") == 0)
+        return sync_barber(argc - 1, argv + 1);
     /* Variant problems that are not mine (brief §3). */
     if (strcmp(p, "rw") == 0 || strcmp(p, "smokers") == 0) {
         fprintf(stderr, "not implemented\n");
