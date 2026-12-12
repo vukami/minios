@@ -23,8 +23,10 @@ int sync_main(int argc, char *argv[])
     const char *p = argv[0];
     if (strcmp(p, "race") == 0)
         return sync_race(argc - 1, argv + 1);
+    if (strcmp(p, "pc") == 0)
+        return sync_pc(argc - 1, argv + 1);
     /* Not built yet in this milestone. */
-    if (strcmp(p, "pc") == 0 || strcmp(p, "philo") == 0 || strcmp(p, "barber") == 0) {
+    if (strcmp(p, "philo") == 0 || strcmp(p, "barber") == 0) {
         fprintf(stderr, "not implemented\n");
         return 1;
     }
