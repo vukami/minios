@@ -12,10 +12,8 @@ int deadlock_main(int argc, char *argv[])
         die("usage: ./minios deadlock bank|detect FILE");
     if (strcmp(argv[0], "bank") == 0)
         return deadlock_bank(argv[1]);
-    if (strcmp(argv[0], "detect") == 0) {
-        fprintf(stderr, "not implemented\n");   /* C2 comes in the next commit */
-        return 1;
-    }
+    if (strcmp(argv[0], "detect") == 0)
+        return deadlock_detect(argv[1]);
     die("unknown deadlock command '%s' (use bank or detect)", argv[0]);
     return 1;
 }

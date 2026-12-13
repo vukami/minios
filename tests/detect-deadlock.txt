@@ -1,0 +1,15 @@
+# Textbook detection example (resources A B C, total 7 2 6) where T2 also asks
+# for one more C. T1..T4 end up deadlocked.
+5 3
+AVAIL 0 0 0
+#        pid  A B C
+ALLOC    T0  0 1 0
+ALLOC    T1  2 0 0
+ALLOC    T2  3 0 3
+ALLOC    T3  2 1 1
+ALLOC    T4  0 0 2
+REQUEST  T0  0 0 0
+REQUEST  T1  2 0 2
+REQUEST  T2  0 0 1
+REQUEST  T3  1 0 0
+REQUEST  T4  0 0 2

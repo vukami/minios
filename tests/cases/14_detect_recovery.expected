@@ -1,0 +1,9 @@
+Detection 1:
+  Available: 0 0 0
+  Can finish: T0
+  DEADLOCKED: T1 T2 T3 T4
+  Recovery: terminate T4 (holds 2 resources), releases 0 0 2
+Detection 2:
+  Available: 0 0 2
+  Can finish: T0 T2 T1 T3
+  NO DEADLOCK
