@@ -1,0 +1,5 @@
+v = 27
+scheduler: hrrn
+sync problem: rw
+allocator: buddy
+page replacement: lfu
