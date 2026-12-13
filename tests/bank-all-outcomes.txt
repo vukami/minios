@@ -1,0 +1,18 @@
+# Same state as the check case, with one request of each of the four outcomes.
+5 3
+TOTAL 10 5 7
+ALLOC T0  0 1 0
+ALLOC T1  2 0 0
+ALLOC T2  3 0 2
+ALLOC T3  2 1 1
+ALLOC T4  0 0 2
+MAX   T0  7 5 3
+MAX   T1  3 2 2
+MAX   T2  9 0 2
+MAX   T3  2 2 2
+MAX   T4  4 3 3
+# T3 still needs 0 1 1, so asking for 1 0 0 is more than it declared
+REQ   T3  1 0 0
+REQ   T1  1 0 2
+REQ   T4  3 3 0
+REQ   T0  0 2 0

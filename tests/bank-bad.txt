@@ -1,0 +1,8 @@
+# Malformed: T2 has no ALLOC line.
+3 2
+TOTAL 5 5
+MAX   T0 1 1
+MAX   T1 1 1
+MAX   T2 1 1
+ALLOC T0 0 1
+ALLOC T1 1 0

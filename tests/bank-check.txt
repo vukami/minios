@@ -1,0 +1,17 @@
+# Banker's check case of the brief (section 6): resources A B C
+5 3
+TOTAL 10 5 7
+#     pid  A B C
+ALLOC T0  0 1 0
+ALLOC T1  2 0 0
+ALLOC T2  3 0 2
+ALLOC T3  2 1 1
+ALLOC T4  0 0 2
+MAX   T0  7 5 3
+MAX   T1  3 2 2
+MAX   T2  9 0 2
+MAX   T3  2 2 2
+MAX   T4  4 3 3
+REQ   T1  1 0 2
+REQ   T4  3 3 0
+REQ   T0  0 2 0
